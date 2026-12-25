@@ -3,9 +3,11 @@ import { CopyButton } from "../components/CopyButton";
 import {
   binaryDownloadsReady,
   gettingStartedUrl,
+  languageDocsUrl,
   releaseDownloadUrl,
   releaseUrl,
   sourceArchiveUrl,
+  toolingDocsUrl,
   unixInstall,
   version,
   vscodeRepository,
@@ -54,6 +56,33 @@ const installers = [
   ["Cargo", `cargo install --git https://github.com/YanXuLang/yanxu --tag v${version}`]
 ] as const;
 
+const releaseHighlights = [
+  {
+    index: "01",
+    title: "多文件面向对象",
+    description: `言序 ${version} 新增 [公] 引「路径」取 成员； 平铺成员导入与公开门面重导出，跨文件按类组织更清晰，18 个官方生态仓库已同步重构。`,
+    link: `${languageDocsUrl}modules/`
+  },
+  {
+    index: "02",
+    title: "子类型与构造完善",
+    description: "完善子类 初始化 构造链检查，以及容器与可空类型的子类型协变校验，让继承体系在静态检查与运行时保持一致。",
+    link: `${languageDocsUrl}basics/`
+  },
+  {
+    index: "03",
+    title: "透明文档生成",
+    description: "yanxu 文 透明穿透门面重导出并生成公开 API 文档与机器清单，多文件库可直接从入口输出完整接口文档。",
+    link: toolingDocsUrl
+  },
+  {
+    index: "04",
+    title: "VM、缓存、诊断与言包 M3",
+    description: `延续 1.2.0 字节码 VM 提速（2.1x–3.6x）、增量模块类型缓存与 YXE/YXW 统一诊断；搭配言包 ${yanbaoVersion}（M3）工作区批量构建、可恢复事务、离线辖制与供应链审计。`,
+    link: yanbaoRepository
+  }
+] as const;
+
 export function DownloadPage() {
   const [os, setOs] = useState<OS>("unknown");
   const [tab, setTab] = useState(0);
@@ -87,7 +116,7 @@ export function DownloadPage() {
             <p className="eyebrow">稳定版 {version}</p>
             <h1>在你的系统上运行言序。</h1>
             <p>
-              正式 Release 为 Windows、macOS 与 Linux 的 x86-64 / ARM64 目标提供归档和独立 SHA-256。安装后即可运行源码、静态检查、格式化、测试和构建 YXB 应用。
+              正式 Release 为 Windows、macOS 与 Linux 的 x86-64 / ARM64 目标提供归档和独立 SHA-256。言序 {version} 新增多文件面向对象平铺导入与门面重导出，安装后即可运行源码、静态检查、生成文档、格式化、测试和构建 YXB 应用。
             </p>
           </div>
           <div className="download-recommendation">
@@ -188,6 +217,30 @@ export function DownloadPage() {
         </div>
       </section>
 
+      <section className="capability-band" aria-labelledby="highlights-title">
+        <div className="shell">
+          <div className="section-heading-row">
+            <div>
+              <p className="eyebrow eyebrow-light">版本要点 · v{version}</p>
+              <h2 id="highlights-title">多文件面向对象与工程体验演进。</h2>
+            </div>
+            <a className="text-link" href={releaseUrl}>
+              查看发布说明 <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div className="capability-list">
+            {releaseHighlights.map((item) => (
+              <a href={item.link} className="capability-item" key={item.index}>
+                <span className="capability-index">{item.index}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span className="capability-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="vscode" className="section-block scroll-target" aria-labelledby="tools-title">
         <div className="shell tools-layout">
           <div className="section-intro tools-intro">
@@ -209,7 +262,7 @@ export function DownloadPage() {
             <article>
               <span>项目与依赖</span>
               <h3>言包 {yanbaoVersion}</h3>
-              <p>纯言序工程工具，串联工作区批量检查/构建与成员过滤、可恢复依赖事务、离线辖制和供应链审计。</p>
+              <p>纯言序工程工具（M3），串联工作区批量检查/构建与成员过滤、可恢复依赖事务、离线辖制和供应链审计。</p>
               <div className="command-row">
                 <code>{yanbaoUnixInstall}</code>
                 <CopyButton compact value={yanbaoUnixInstall} />
