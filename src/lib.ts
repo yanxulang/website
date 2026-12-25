@@ -12,9 +12,9 @@ export const languageDocsUrl = `${docsUrl}language/`;
 export const toolingDocsUrl = `${docsUrl}tooling/`;
 export const ecosystemDocsUrl = `${docsUrl}ecosystem/`;
 export const guiDocsUrl = `${docsUrl}gui/`;
-export const version = "1.1.8";
-export const vscodeVersion = "1.4.0";
-export const yanbaoVersion = "0.5.0";
+export const version = "1.2.0";
+export const vscodeVersion = "1.5.0";
+export const yanbaoVersion = "0.6.1";
 // GitHub Release 工作流会为当前稳定版本生成六个平台资产及校验文件。
 export const binaryDownloadsReady = true;
 export const releaseTag = `v${version}`;
