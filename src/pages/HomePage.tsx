@@ -18,20 +18,20 @@ import {
 const capabilities = [
   {
     index: "01",
-    title: "类型与抽象",
-    description: "可选类型标注、联合与可空类型、分支收窄，以及类、继承和结构协议，让程序可以从灵活试写逐步走向明确边界。",
+    title: "类型与诊断",
+    description: "可选类型标注、泛型内置推断、联合与可空收窄，以及类、继承和结构协议；配合 YXE/YXW 统一诊断与默认 Lint，在运行前定位问题。",
     link: `${languageDocsUrl}basics/`
   },
   {
     index: "02",
     title: "模块与包",
-    description: "模块默认私有，以“公”声明导出；项目清单、完整依赖锁图与显式包导出共同约束代码和依赖边界。",
+    description: "模块默认私有，以“公”声明导出并支持公开门面重导出；格式 2 项目清单、完整依赖锁图与不可变缓存共同约束多文件工程边界。",
     link: `${languageDocsUrl}modules/`
   },
   {
     index: "03",
     title: "两种执行路径",
-    description: "树解释器适合直接运行源码，独立字节码 VM 承载 YXB 应用；两条路径通过兼容语料持续校对语言语义。",
+    description: "树解释器适合直接运行源码，优化后的字节码 VM（较解释器快 2.1x–3.6x）承载 YXB 独立应用；增量模块类型缓存让大项目检查保持毫秒级。",
     link: `${toolingDocsUrl}building-apps/`
   },
   {
@@ -50,18 +50,18 @@ const capabilities = [
 
 const workflow = [
   ["运行", "yanxu 主.yx"],
-  ["检查", "yanxu check 主.yx"],
+  ["检查", "yanxu check --json 主.yx"],
   ["格式化", "yanxu fmt --write 主.yx"],
   ["测试", "yanxu test tests"],
   ["构建", "yanxu compile . -o build/应用.yxb"],
-  ["依赖", "yanbao add http"]
+  ["工作区", "yanbao check --workspace --keep-going"]
 ];
 
 const ecosystem = [
   {
     title: "言包",
     label: "项目与依赖",
-    description: "创建项目、管理完整依赖图、测试、构建和打包。",
+    description: "纯言序工程工具：支持工作区批量构建/成员过滤、可恢复事务、离线辖制与供应链审计。",
     href: yanbaoRepository
   },
   {

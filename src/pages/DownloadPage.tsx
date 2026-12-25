@@ -51,7 +51,7 @@ const platforms = [
 const installers = [
   ["macOS / Linux", unixInstall],
   ["Windows", windowsInstall],
-  ["Cargo", "cargo install --git https://github.com/YanXuLang/yanxu --tag v1.1.8"]
+  ["Cargo", `cargo install --git https://github.com/YanXuLang/yanxu --tag v${version}`]
 ] as const;
 
 export function DownloadPage() {
@@ -209,7 +209,7 @@ export function DownloadPage() {
             <article>
               <span>项目与依赖</span>
               <h3>言包 {yanbaoVersion}</h3>
-              <p>创建项目、管理依赖与锁文件，并串联检查、测试、运行、构建和打包。</p>
+              <p>纯言序工程工具，串联工作区批量检查/构建与成员过滤、可恢复依赖事务、离线辖制和供应链审计。</p>
               <div className="command-row">
                 <code>{yanbaoUnixInstall}</code>
                 <CopyButton compact value={yanbaoUnixInstall} />
