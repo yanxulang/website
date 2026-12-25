@@ -19,13 +19,13 @@ const capabilities = [
   {
     index: "01",
     title: "类型与诊断",
-    description: "可选类型标注、泛型内置推断、联合与可空收窄，以及类、继承和结构协议；配合 YXE/YXW 统一诊断与默认 Lint，在运行前定位问题。",
+    description: "可选类型标注、泛型内置推断、联合与可空收窄，以及类继承、子类 初始化 与容器/可空子类型；配合 YXE/YXW 统一诊断与默认 Lint，在运行前定位问题。",
     link: `${languageDocsUrl}basics/`
   },
   {
     index: "02",
     title: "模块与包",
-    description: "模块默认私有，以“公”声明导出并支持公开门面重导出；格式 2 项目清单、完整依赖锁图与不可变缓存共同约束多文件工程边界。",
+    description: "模块默认私有，支持以 [公] 引「路径」取 成员； 实现多文件面向对象平铺导入与门面重导出，并由 yanxu 文 透明生成重导出文档；格式 2 清单与完整锁图约束工程边界。",
     link: `${languageDocsUrl}modules/`
   },
   {
@@ -52,6 +52,7 @@ const workflow = [
   ["运行", "yanxu 主.yx"],
   ["检查", "yanxu check --json 主.yx"],
   ["格式化", "yanxu fmt --write 主.yx"],
+  ["文档", "yanxu 文 src/主.yx"],
   ["测试", "yanxu test tests"],
   ["构建", "yanxu compile . -o build/应用.yxb"],
   ["工作区", "yanbao check --workspace --keep-going"]
@@ -61,7 +62,7 @@ const ecosystem = [
   {
     title: "言包",
     label: "项目与依赖",
-    description: "纯言序工程工具：支持工作区批量构建/成员过滤、可恢复事务、离线辖制与供应链审计。",
+    description: "纯言序工程工具（M3）：支持工作区批量构建/成员过滤、可恢复事务、离线辖制与供应链审计。",
     href: yanbaoRepository
   },
   {
@@ -210,7 +211,7 @@ export function HomePage() {
             <p className="eyebrow">工程工具链</p>
             <h2 id="tooling-title">让反馈循环保持短而明确。</h2>
             <p>
-              核心命令负责语言语义、应用制品与运行时；言包负责项目创建、依赖和常用工程流程；编辑器通过 LSP 与 DAP 复用同一实现。
+              核心命令负责语言语义、公开文档生成、应用制品与运行时；言包负责项目创建、依赖和工作区工程流程；编辑器通过 LSP 与 DAP 复用同一实现。
             </p>
             <a className="text-link" href={toolingDocsUrl}>
               查看工具链文档 <span aria-hidden="true">→</span>
@@ -266,7 +267,7 @@ export function HomePage() {
               <p className="eyebrow">生态概览</p>
               <h2 id="ecosystem-title">围绕语言，各自保持清晰职责。</h2>
             </div>
-            <p>核心语言不把所有能力塞进运行时。项目管理、编辑器、数据格式和应用框架以独立仓库演进，并通过版本与兼容说明建立边界。</p>
+            <p>核心语言不把所有能力塞进运行时。项目管理、编辑器、数据格式和应用框架以独立仓库演进，18 个官方生态仓库已对齐 {version} 多文件面向对象布局，并通过版本与兼容说明建立边界。</p>
           </div>
           <div className="ecosystem-grid">
             {ecosystem.map((item) => (
