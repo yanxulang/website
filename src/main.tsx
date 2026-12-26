@@ -1,18 +1,27 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Layout, type Page } from "./components/Layout";
-import { DownloadPage } from "./pages/DownloadPage";
-import { HomePage } from "./pages/HomePage";
-import { NotFoundPage } from "./pages/NotFoundPage";
 import "./styles.css";
 
-const page = (document.body.dataset.page || "home") as Page;
-const content = page === "download"
-  ? <DownloadPage />
-  : page === "not-found"
-    ? <NotFoundPage />
-    : <HomePage />;
+async function boot() {
+  const page = (document.body.dataset.page || "home") as Page;
+  let content;
+  if (page === "download") {
+    const { DownloadPage } = await import("./pages/DownloadPage");
+    content = <DownloadPage />;
+  } else if (page === "not-found") {
+    const { NotFoundPage } = await import("./pages/NotFoundPage");
+    content = <NotFoundPage />;
+  } else {
+    const { HomePage } = await import("./pages/HomePage");
+    content = <HomePage />;
+  }
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode><Layout page={page}>{content}</Layout></StrictMode>
-);
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <Layout page={page}>{content}</Layout>
+    </StrictMode>
+  );
+}
+
+void boot();
