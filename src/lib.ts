@@ -6,6 +6,8 @@ export const yanjuRepository = "https://github.com/YanXuLang/yanju";
 export const guiRepository = "https://github.com/YanXuLang/yanxu-gui";
 export const platformRepository = "https://github.com/YanXuLang/yanxu-platform";
 export const uiRepository = "https://github.com/YanXuLang/yanxu-ui";
+export const registryUrl = "https://get.yanxu.dev/packages/";
+export const registryCatalogUrl = "https://get.yanxu.dev/packages/v1/catalog.json";
 export const docsUrl = "https://docs.yanxu.dev/";
 export const gettingStartedUrl = `${docsUrl}getting-started/`;
 export const languageDocsUrl = `${docsUrl}language/`;
@@ -13,8 +15,8 @@ export const toolingDocsUrl = `${docsUrl}tooling/`;
 export const ecosystemDocsUrl = `${docsUrl}ecosystem/`;
 export const guiDocsUrl = `${docsUrl}gui/`;
 export const version = "1.2.1";
-export const vscodeVersion = "1.5.0";
-export const yanbaoVersion = "0.7.0";
+export const vscodeVersion = "1.6.0";
+export const yanbaoVersion = "0.8.0";
 // GitHub Release 工作流会为当前稳定版本生成六个平台资产及校验文件。
 export const binaryDownloadsReady = true;
 export const releaseTag = `v${version}`;
@@ -29,9 +31,7 @@ export function sitePath(path = "") {
   return `${base}${path}`.replace(/([^:]\/)\/+/g, "$1");
 }
 
-export const unixInstall =
-  "curl -fsSL https://get.yanxu.dev | sh";
-export const windowsInstall =
-  "irm https://get.yanxu.dev/windows | iex";
-export const yanbaoUnixInstall =
-  "curl -fsSL https://get.yanxu.dev/yanbao | sh";
+export const unixInstall = "curl -fsSL https://get.yanxu.dev | sh";
+export const windowsInstall = "irm https://get.yanxu.dev/windows | iex";
+export const yanbaoUnixInstall = "curl -fsSL https://get.yanxu.dev/yanbao | sh";
+export const yanbaoWindowsInstall = "irm https://get.yanxu.dev/yanbao/windows | iex";
