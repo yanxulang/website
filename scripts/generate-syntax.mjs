@@ -8,11 +8,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const grammarPath = path.join(root, "syntaxes/yanxu.tmLanguage.json");
 const examplePath = path.join(root, "src/data/home-example.json");
 const outputPath = path.join(root, "src/data/home-example.tokens.json");
+const showcasePath = path.join(root, "src/data/showcase-examples.json");
+const showcaseOutputPath = path.join(root, "src/data/showcase-examples.tokens.json");
 const upstreamUrl =
   "https://raw.githubusercontent.com/YanXuLang/vscode-extension/main/syntaxes/yanxu.tmLanguage.json";
 
 const grammar = JSON.parse(fs.readFileSync(grammarPath, "utf8"));
 const example = JSON.parse(fs.readFileSync(examplePath, "utf8"));
+const showcase = JSON.parse(fs.readFileSync(showcasePath, "utf8"));
 grammar.name = "yanxu";
 grammar.aliases = ["yx", "言序"];
 
@@ -35,9 +38,10 @@ function collectScopes(tokens) {
 
 async function verifyGrammar(highlighter) {
   const fixture = `引「标准:JSON」为 JSON；
+公 引「模型/订单.yx」取 订单，税率 为 默认税率；
 公 类 示例 则
     公 域 名：文；
-    法 读取（次数：数）：文 则
+    法 取（次数：数）：文 则
         定 若然：理 为 真；
         若 次数 不小于 1 且 若然 则
             归 JSON.序列化（{「名」：此.名}）；
@@ -45,7 +49,7 @@ async function verifyGrammar(highlighter) {
         试 抛「失败」；救 错误 则 归「空」；终
     终
 终
-言 读取（2）；`;
+言 取（2）；`;
   const required = [
     "keyword.control.import.yanxu",
     "storage.type.class.yanxu",
@@ -78,7 +82,55 @@ async function verifyGrammar(highlighter) {
   }
 }
 
-async function generate() {
+function highlightSource(highlighter, source) {
+  const light = highlighter.codeToTokens(source, {
+    lang: "yanxu",
+    theme: "github-light",
+  }).tokens;
+  const dark = highlighter.codeToTokens(source, {
+    lang: "yanxu",
+    theme: "github-dark",
+  }).tokens;
+
+  if (light.length !== dark.length) {
+    throw new Error("浅色与深色主题产生了不同的代码行数");
+  }
+
+  return {
+    language: "yanxu",
+    source,
+    lines: light.map((line, lineIndex) => {
+      const darkLine = dark[lineIndex];
+      if (
+        line.length !== darkLine.length ||
+        line.some((token, index) => token.content !== darkLine[index].content)
+      ) {
+        throw new Error(`浅色与深色主题在第 ${lineIndex + 1} 行的分词不一致`);
+      }
+      return line.map((token, index) => ({
+        content: token.content,
+        light: token.color,
+        dark: darkLine[index].color,
+        fontStyle: token.fontStyle,
+      }));
+    }),
+  };
+}
+
+function highlightCompact(highlighter, source) {
+  const dark = highlighter.codeToTokens(source, {
+    lang: "yanxu",
+    theme: "github-dark",
+  }).tokens;
+
+  return dark.map((line) =>
+    line.map((token) =>
+      token.fontStyle ? [token.content, token.color, token.fontStyle] : [token.content, token.color],
+    ),
+  );
+}
+
+async function generateAll() {
   const highlighter = await createHighlighter({
     themes: ["github-light", "github-dark"],
     langs: [grammar],
@@ -86,38 +138,11 @@ async function generate() {
 
   try {
     await verifyGrammar(highlighter);
-    const light = highlighter.codeToTokens(example.source, {
-      lang: "yanxu",
-      theme: "github-light",
-    }).tokens;
-    const dark = highlighter.codeToTokens(example.source, {
-      lang: "yanxu",
-      theme: "github-dark",
-    }).tokens;
-
-    if (light.length !== dark.length) {
-      throw new Error("浅色与深色主题产生了不同的代码行数");
-    }
-
-    return {
-      language: "yanxu",
-      source: example.source,
-      lines: light.map((line, lineIndex) => {
-        const darkLine = dark[lineIndex];
-        if (
-          line.length !== darkLine.length ||
-          line.some((token, index) => token.content !== darkLine[index].content)
-        ) {
-          throw new Error(`浅色与深色主题在第 ${lineIndex + 1} 行的分词不一致`);
-        }
-        return line.map((token, index) => ({
-          content: token.content,
-          light: token.color,
-          dark: darkLine[index].color,
-          fontStyle: token.fontStyle,
-        }));
-      }),
-    };
+    const homeTokens = highlightSource(highlighter, example.source);
+    const showcaseTokens = Object.fromEntries(
+      showcase.map((item) => [item.id, highlightCompact(highlighter, item.source)]),
+    );
+    return { homeTokens, showcaseTokens };
   } finally {
     highlighter.dispose();
   }
@@ -134,13 +159,20 @@ if (process.argv.includes("--upstream")) {
   }
 }
 
-const generated = normalize(await generate());
+const { homeTokens, showcaseTokens } = await generateAll();
+const generatedHome = normalize(homeTokens);
+const generatedShowcase = normalize(showcaseTokens);
+
 if (process.argv.includes("--check")) {
-  if (!fs.existsSync(outputPath) || fs.readFileSync(outputPath, "utf8") !== generated) {
+  if (!fs.existsSync(outputPath) || fs.readFileSync(outputPath, "utf8") !== generatedHome) {
     throw new Error("首页语法高亮制品已过期；请运行 npm run syntax:generate");
   }
-  console.log("言序语法与首页高亮制品检查通过。");
+  if (!fs.existsSync(showcaseOutputPath) || fs.readFileSync(showcaseOutputPath, "utf8") !== generatedShowcase) {
+    throw new Error("示例工坊语法高亮制品已过期；请运行 npm run syntax:generate");
+  }
+  console.log("言序语法与全部示例高亮制品检查通过。");
 } else {
-  fs.writeFileSync(outputPath, generated);
-  console.log(`已生成 ${path.relative(root, outputPath)}。`);
+  fs.writeFileSync(outputPath, generatedHome);
+  fs.writeFileSync(showcaseOutputPath, generatedShowcase);
+  console.log(`已生成 ${path.relative(root, outputPath)} 与 ${path.relative(root, showcaseOutputPath)}。`);
 }

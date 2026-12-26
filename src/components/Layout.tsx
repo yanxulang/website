@@ -4,9 +4,12 @@ import {
   gettingStartedUrl,
   hubRepository,
   languageDocsUrl,
+  registryUrl,
   repository,
   sitePath,
-  toolingDocsUrl
+  toolingDocsUrl,
+  version,
+  yanbaoVersion
 } from "../lib";
 
 export type Page = "home" | "download" | "not-found";
@@ -15,6 +18,7 @@ const links = [
   { label: "语言", href: sitePath("#language") },
   { label: "工具链", href: sitePath("#tooling") },
   { label: "生态", href: sitePath("#ecosystem") },
+  { label: "注册表", href: registryUrl, external: true },
   { label: "文档", href: docsUrl, external: true },
   { label: "GitHub", href: hubRepository, external: true }
 ];
@@ -114,28 +118,36 @@ export function Layout({ page, children }: { page: Page; children: ReactNode }) 
           <div className="footer-grid">
             <div className="footer-brand">
               <Brand />
-              <p>一门以现代中文组织程序、兼顾清晰表达与工程实践的编程语言。</p>
+              <p>
+                一门以现代中文组织程序、兼顾清晰表达与现代工程边界的编程语言。核心与工具链均开源可验证。
+              </p>
+              <p className="footer-release-line">
+                核心 {version} · 言包 {yanbaoVersion} · 24 个官方只读包
+              </p>
             </div>
             <FooterColumn
               title="学习"
               links={[
                 ["开始使用", gettingStartedUrl],
                 ["语言指南", languageDocsUrl],
-                ["标准库", `${languageDocsUrl}standard-library/`]
+                ["标准库（25 模块）", `${docsUrl}standard-library/`],
+                ["迁移与参考", `${docsUrl}reference/`]
               ]}
             />
             <FooterColumn
-              title="工具"
+              title="工具与分发"
               links={[
-                ["下载", sitePath("download/")],
-                ["工具链", toolingDocsUrl],
-                ["言包", `${toolingDocsUrl}package-manager/`]
+                ["下载中心", sitePath("download/")],
+                ["官方包注册表", registryUrl],
+                ["言包工程工具", `${toolingDocsUrl}package-manager/`],
+                ["VS Code 扩展", `${toolingDocsUrl}vscode/`]
               ]}
             />
             <FooterColumn
-              title="项目"
+              title="社区与源码"
               links={[
-                ["GitHub", hubRepository],
+                ["GitHub 组织", "https://github.com/YanXuLang"],
+                ["语言核心仓库", hubRepository],
                 ["问题反馈", `${repository}/issues`],
                 ["参与贡献", `${repository}/blob/main/CONTRIBUTING.md`]
               ]}
@@ -143,7 +155,7 @@ export function Layout({ page, children }: { page: Page; children: ReactNode }) 
           </div>
           <div className="footer-bottom">
             <span>© 2026 言序贡献者</span>
-            <span>MIT License · 语言规范 1</span>
+            <span>MIT License · 清单格式 2 · 字节码 2 · 原生 ABI v1/v2</span>
           </div>
         </div>
       </footer>
