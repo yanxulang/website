@@ -3,7 +3,7 @@ import { CopyButton } from "./CopyButton";
 import {
   toolingDocsUrl,
   version,
-  vscodeRepository,
+  vscodeMarketplaceUrl,
   vscodeVersion,
   yanbaoRepository,
   yanbaoVersion
@@ -12,21 +12,21 @@ import {
 const tools = [
   {
     layer: "L0 · 核心",
-    name: `yanxu ${version}`,
-    line: "解释 · VM · 查 · 格 · 试 · 文 · LSP/DAP",
+    name: `yanxu ${version} LTS`,
+    line: "28 标准库 · 纤程异步 · TLS 1.3 · 流式 I/O · 独立运行体",
     href: toolingDocsUrl
   },
   {
     layer: "L1 · 包管理",
     name: `yanbao ${yanbaoVersion}`,
-    line: "纯言序编写 · --official 直装 · -j 波次 · 审计",
+    line: "纯言序编写 · 官方与 GitHub 社区搜索/发布 · -j 波次 · 审计",
     href: yanbaoRepository
   },
   {
     layer: "L1 · 编辑器",
     name: `VS Code ${vscodeVersion}`,
-    line: "上下文「取」高亮 · 跨文件重构 · VM 调试",
-    href: vscodeRepository
+    line: "Marketplace 正式上架 · 28 标准库补全 · 跨文件重构 · VM 调试",
+    href: vscodeMarketplaceUrl
   }
 ];
 
@@ -40,8 +40,18 @@ const workflows = [
   {
     id: "add",
     label: "官方装包",
-    cmd: 'yanbao add 言验 --official --version "^1.1"',
-    out: ["↓ get.yanxu.dev/packages/v1/言验/index.json", "✓ 已锁定 言验 1.1.0（SHA-256 校验通过）"]
+    cmd: 'yanbao add yanxu-web --official --version "^1.2"',
+    out: ["↓ get.yanxu.dev/packages/v1/yanxu-web/index.json", "✓ 已锁定 yanxu-web 1.2.0（SHA-256 校验通过）"]
+  },
+  {
+    id: "search",
+    label: "社区发现",
+    cmd: "yanbao search web",
+    out: [
+      "↓ get.yanxu.dev/packages/v1/community-index.json（官方 + GitHub 社区）",
+      "  [官方] yanxu-web@1.2.0 · 路由、纤程并发、Keep-Alive 与 TLS 1.3 HTTPS",
+      "✓ 亦支持 yanbao info <包> 查详情与 yanbao publish --github 一键发布"
+    ]
   },
   {
     id: "check",
@@ -53,13 +63,7 @@ const workflows = [
     id: "workspace",
     label: "并发波次",
     cmd: "yanbao check --workspace -j 4 --keep-going",
-    out: ["▸ 波次 1/2：核心模型、协议层（并发 4）", "✓ 全部成员检查通过 · 事务干净"]
-  },
-  {
-    id: "doc",
-    label: "生成文档",
-    cmd: "yanxu 文 src/主.yx docs/API.md",
-    out: ["▸ 穿透门面重导出：提取公开类、方法与注释", "✓ 输出 docs/API.md（module-api-v2 契约）"]
+    out: ["▸ 波次 1/2：核心模型、协议层（并候纤程并发 4）", "✓ 全部成员检查通过 · 言序.workspace.lock 同步"]
   },
   {
     id: "audit",
@@ -70,7 +74,7 @@ const workflows = [
 ];
 
 export function ToolchainStudio() {
-  const [activeIdx, setActiveIdx] = useState(1);
+  const [activeIdx, setActiveIdx] = useState(2);
   const active = workflows[activeIdx];
 
   function onSlabMove(event: MouseEvent<HTMLAnchorElement>) {

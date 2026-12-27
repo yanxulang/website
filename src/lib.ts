@@ -1,6 +1,8 @@
 export const repository = "https://github.com/YanXuLang/yanxu";
 export const hubRepository = "https://github.com/YanXuLang/yanxu";
 export const vscodeRepository = "https://github.com/YanXuLang/vscode-extension";
+export const vscodeMarketplaceUrl =
+  "https://marketplace.visualstudio.com/items?itemName=yanxulang.yanxu-language";
 export const yanbaoRepository = "https://github.com/YanXuLang/yanbao";
 export const yanjuRepository = "https://github.com/YanXuLang/yanju";
 export const guiRepository = "https://github.com/YanXuLang/yanxu-gui";
@@ -8,15 +10,17 @@ export const platformRepository = "https://github.com/YanXuLang/yanxu-platform";
 export const uiRepository = "https://github.com/YanXuLang/yanxu-ui";
 export const registryUrl = "https://get.yanxu.dev/packages/";
 export const registryCatalogUrl = "https://get.yanxu.dev/packages/v1/catalog.json";
+export const registryCommunityIndexUrl =
+  "https://get.yanxu.dev/packages/v1/community-index.json";
 export const docsUrl = "https://docs.yanxu.dev/";
 export const gettingStartedUrl = `${docsUrl}getting-started/`;
 export const languageDocsUrl = `${docsUrl}language/`;
 export const toolingDocsUrl = `${docsUrl}tooling/`;
 export const ecosystemDocsUrl = `${docsUrl}ecosystem/`;
 export const guiDocsUrl = `${docsUrl}gui/`;
-export const version = "1.2.1";
-export const vscodeVersion = "1.6.0";
-export const yanbaoVersion = "0.8.0";
+export const version = "1.5.0";
+export const vscodeVersion = "1.7.0";
+export const yanbaoVersion = "1.1.0";
 // GitHub Release 工作流会为当前稳定版本生成六个平台资产及校验文件。
 export const binaryDownloadsReady = true;
 export const releaseTag = `v${version}`;

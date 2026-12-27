@@ -6,7 +6,7 @@ import {
   officialPackages,
   type EcosystemCategory
 } from "../data/ecosystem-catalog";
-import { ecosystemDocsUrl, registryUrl } from "../lib";
+import { ecosystemDocsUrl, registryUrl, yanbaoVersion } from "../lib";
 
 export function EcosystemLedger() {
   const [category, setCategory] = useState<EcosystemCategory>("featured");
@@ -40,7 +40,7 @@ export function EcosystemLedger() {
             <span className="colophon-tag" aria-hidden="true">叁 · 生态</span>
             <div>
               <h2 id="ecosystem-title" className="act-title">二十四库，拿来即用。</h2>
-              <p className="act-sub">全部由固定提交确定性打包，校验 SHA-256，一行命令直装。</p>
+              <p className="act-sub">官方库固定提交确定性打包、校验 SHA-256；言包 {yanbaoVersion} 同步支持 GitHub 社区包发现与一键发布。</p>
             </div>
           </div>
           <div className="act-head-links">

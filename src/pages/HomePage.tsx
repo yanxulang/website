@@ -20,19 +20,19 @@ import {
 
 const marqueeTokens = [
   "类 鹤 承 生灵",
+  `${version} LTS · 28 个标准库`,
   "3.63× 字节码 VM",
-  "公 引「./核心」取 引擎",
+  "纤程并发 · TLS 1.3 HTTPS",
   "0.118 s · 256 模块增量检查",
-  "试 { … } 救 错误",
-  "并候（【甲，乙】）",
-  "24 个官方包 · SHA-256",
+  "公 引「./核心」取 引擎",
+  `言包 ${yanbaoVersion} · GitHub 社区发现`,
   "15 项能力默认零权限"
 ];
 
 const heroNumbers = [
   { target: 3.63, decimals: 2, suffix: "×", label: "字节码 VM 加速", sub: "相对解释器峰值实测" },
-  { target: 0.118, decimals: 3, suffix: " s", label: "增量静态检查", sub: "256 模块跨进程缓存" },
-  { target: 24, decimals: 0, suffix: "", label: "官方只读包", sub: "get.yanxu.dev 直装" },
+  { target: 28, decimals: 0, suffix: "", label: "内置标准库模块", sub: "纤程异步 · TLS 1.3 · 流式 I/O" },
+  { target: 24, decimals: 0, suffix: "", label: "官方只读包", sub: "官方直装 + GitHub 社区发现" },
   { target: 0, decimals: 0, suffix: "", label: "默认宿主权限", sub: "清单写明才放行" }
 ];
 
@@ -113,7 +113,7 @@ export function HomePage() {
         <LivingGlyphCanvas />
         <div className="shell hero-shell">
           <aside className="hero-marginalia" aria-hidden="true">
-            <span>言序 · 壹点贰点壹</span>
+            <span>言序 · 壹点伍 LTS</span>
             <i />
             <span>二〇二六 · 开源</span>
           </aside>
@@ -121,7 +121,7 @@ export function HomePage() {
           <div className="hero-main">
             <div className="hero-copy">
               <p className="hero-kicker">
-                <span>YANXU {version}</span>
+                <span>YANXU {version} LTS</span>
                 <i>/</i>
                 <span>YANBAO {yanbaoVersion}</span>
               </p>
@@ -140,7 +140,7 @@ export function HomePage() {
                 </span>
               </h1>
               <p className="hero-lede">
-                Rust 实现的现代中文编程语言。一字一义，从脚本到多文件工程。
+                Rust 实现的现代中文编程语言。一字一义，28 个标准库、纤程异步与多文件工程。
               </p>
 
               <div className="hero-cta-row">

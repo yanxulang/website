@@ -7,7 +7,7 @@ const chapters: Array<{ id: LabChapter; num: string; title: string; line: string
   { id: "glyph", num: "01", title: "单字文法", line: "全半角随意写，yanxu 格一键归整" },
   { id: "facade", num: "02", title: "多文件门面", line: "公 引…取…，大工程拆清不胀文件" },
   { id: "vm", num: "03", title: "字节码 VM", line: "同一语义，最高实测提速 3.63×" },
-  { id: "async", num: "04", title: "试救与并候", line: "错误带踪迹，协作并发按序落定" },
+  { id: "async", num: "04", title: "试救与并候", line: "纤程异步与错误踪迹，按序落定" },
   { id: "sandbox", num: "05", title: "默认零权限", line: "15 项宿主能力默认锁死，写明才放" }
 ];
 
@@ -280,7 +280,7 @@ export function LanguageLab() {
             {chapter === "async" && (
               <div className="lab-panel lab-async-panel">
                 <div className="lab-panel-bar">
-                  <span>单线程协作并发 · 确定性调度</span>
+                  <span>纤程协作并发 · 确定性调度</span>
                   <button type="button" className="inline-action" onClick={runAsyncSequence}>
                     重播并候 ▶
                   </button>
@@ -301,7 +301,7 @@ export function LanguageLab() {
                   ))}
                 </div>
                 <div className="lab-footnote">
-                  <span>解释器与 VM 保持完全一致的调度顺序，无隐式线程竞态</span>
+                  <span>1.5.0 LTS 纤程运行时在解释器与 VM 间保持一致调度顺序，无隐式竞态</span>
                   <span className="mono-dim">试 · 救 · 抛 · 并候</span>
                 </div>
               </div>
