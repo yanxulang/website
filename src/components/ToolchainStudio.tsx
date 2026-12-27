@@ -25,7 +25,7 @@ const tools = [
   {
     layer: "L1 · 编辑器",
     name: `VS Code ${vscodeVersion}`,
-    line: "Marketplace 正式上架 · 28 标准库补全 · 跨文件重构 · VM 调试",
+    line: "TypeScript 重构 · yanxu LSP 单一事实源 · 1.5 LTS 与 2.0 语法全面支持",
     href: vscodeMarketplaceUrl
   }
 ];
@@ -58,6 +58,12 @@ const workflows = [
     label: "增量检查",
     cmd: "yanxu check --json src/主.yx",
     out: ["✓ 增量类型摘要命中（0.118 s / 256 模块基准）", "  0 错误 · 0 警告 · 5 条默认 Lint 通过"]
+  },
+  {
+    id: "migrate",
+    label: "2.0 迁移",
+    cmd: "yanxu 迁移 --写 .",
+    out: ["▸ AST 校验扫描：裸容器泛型补全 · 否则若扁平化 · 弃用模块升级", "✓ 迁移完成（支持 --检查 / --差异 / --json 接入 CI）"]
   },
   {
     id: "workspace",

@@ -21,10 +21,10 @@ import {
 const marqueeTokens = [
   "类 鹤 承 生灵",
   `${version} LTS · 28 个标准库`,
+  "2.0 Beta · 枚 / 匹 / 泛型 / 只读列",
   "3.63× 字节码 VM",
   "纤程并发 · TLS 1.3 HTTPS",
-  "0.118 s · 256 模块增量检查",
-  "公 引「./核心」取 引擎",
+  "VS Code 2.0 · TypeScript + LSP",
   `言包 ${yanbaoVersion} · GitHub 社区发现`,
   "15 项能力默认零权限"
 ];
