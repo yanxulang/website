@@ -10,6 +10,8 @@ import {
   sourceArchiveUrl,
   toolingDocsUrl,
   unixInstall,
+  v2DocsUrl,
+  v2MigrationUrl,
   version,
   vscodeMarketplaceUrl,
   vscodeRepository,
@@ -101,6 +103,8 @@ export function DownloadPage() {
             <div className="dl-detect-links">
               <a href={releaseUrl}>v{version} LTS Release ↗</a>
               <a href={registryUrl}>24 库注册表 ↗</a>
+              <a href={v2DocsUrl}>2.0 Beta 新特性 ↗</a>
+              <a href={v2MigrationUrl}>2.0 迁移指南 ↗</a>
             </div>
           </div>
         </div>
@@ -233,7 +237,7 @@ export function DownloadPage() {
               <span>VS CODE {vscodeVersion}</span>
               <h3>VS Code 官方扩展</h3>
               <p>
-                已正式上架 VS Code Marketplace。支持 {version} LTS、28 个标准库补全、多文件面向对象 LSP 与解释器 / 字节码 VM 断点调试。
+                严格 TypeScript 重构，全面收敛至 yanxu LSP 单一事实源。完整支持 {version} LTS 与 2.0 演进语法（枚/匹/泛型/只读列）、一键迁移与字节码 VM 断点调试。
               </p>
               <div className="act-head-links">
                 <a className="editorial-link is-dark" href={vscodeMarketplaceUrl}>
