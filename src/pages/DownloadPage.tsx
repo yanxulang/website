@@ -3,6 +3,7 @@ import { CopyButton } from "../components/CopyButton";
 import {
   binaryDownloadsReady,
   gettingStartedUrl,
+  registryCommunityIndexUrl,
   registryUrl,
   releaseDownloadUrl,
   releaseUrl,
@@ -10,6 +11,7 @@ import {
   toolingDocsUrl,
   unixInstall,
   version,
+  vscodeMarketplaceUrl,
   vscodeRepository,
   vscodeVersion,
   windowsInstall,
@@ -86,18 +88,18 @@ export function DownloadPage() {
             <p className="hero-kicker">
               <a href="../">言序</a>
               <i>/</i>
-              <span>DOWNLOAD · v{version}</span>
+              <span>DOWNLOAD · v{version} LTS</span>
             </p>
             <h1 className="dl-title">获取言序。</h1>
             <p className="hero-lede">
-              六大原生目标、独立 SHA-256、CycloneDX 1.5 SBOM，全量开源可复现。
+              六大原生目标、28 个标准库、独立 SHA-256、CycloneDX 1.5 SBOM，全量开源可复现。
             </p>
           </div>
           <div className="dl-detect-box">
             <span>当前系统</span>
             <strong>{osLabel}</strong>
             <div className="dl-detect-links">
-              <a href={releaseUrl}>v{version} Release ↗</a>
+              <a href={releaseUrl}>v{version} LTS Release ↗</a>
               <a href={registryUrl}>24 库注册表 ↗</a>
             </div>
           </div>
@@ -203,7 +205,7 @@ export function DownloadPage() {
               <span className="colophon-tag is-dark" aria-hidden="true">叁 · 配套</span>
               <div>
                 <h2 id="tools-title" className="act-title">包管理与编辑器。</h2>
-                <p className="act-sub">直连 24 库官方注册表与双运行时调试。</p>
+                <p className="act-sub">直连 24 库官方注册表、GitHub 社区包发现与双运行时调试。</p>
               </div>
             </div>
             <a className="editorial-link is-dark" href={toolingDocsUrl}>
@@ -215,18 +217,32 @@ export function DownloadPage() {
             <article className="dl-tool-slab">
               <span>YANBAO {yanbaoVersion}</span>
               <h3>言包</h3>
-              <p>纯言序编写。--official 直装官方包、-j 并发工作区、12 项供应链审计。</p>
-              <a className="editorial-link is-dark" href={`${yanbaoRepository}/releases/tag/v${yanbaoVersion}`}>
-                下载 v{yanbaoVersion} Release ↗
-              </a>
+              <p>
+                纯言序编写 · 原生标准库 1.0 GA 架构。支持官方与 GitHub 社区搜索（search / info）、一键发布（publish --github）、-j 纤程波次与 12 项供应链审计。
+              </p>
+              <div className="act-head-links">
+                <a className="editorial-link is-dark" href={`${yanbaoRepository}/releases/tag/v${yanbaoVersion}`}>
+                  下载 v{yanbaoVersion} Release ↗
+                </a>
+                <a className="editorial-link is-dark" href={registryCommunityIndexUrl}>
+                  社区包索引 ↗
+                </a>
+              </div>
             </article>
             <article className="dl-tool-slab">
               <span>VS CODE {vscodeVersion}</span>
               <h3>VS Code 官方扩展</h3>
-              <p>上下文「取」高亮、跨文件引用重命名、解释器 / 字节码 VM 断点调试。</p>
-              <a className="editorial-link is-dark" href={`${vscodeRepository}/releases/tag/v${vscodeVersion}`}>
-                下载 yanxu-language-{vscodeVersion}.vsix ↗
-              </a>
+              <p>
+                已正式上架 VS Code Marketplace。支持 {version} LTS、28 个标准库补全、多文件面向对象 LSP 与解释器 / 字节码 VM 断点调试。
+              </p>
+              <div className="act-head-links">
+                <a className="editorial-link is-dark" href={vscodeMarketplaceUrl}>
+                  Marketplace 安装 ↗
+                </a>
+                <a className="editorial-link is-dark" href={`${vscodeRepository}/releases/tag/v${vscodeVersion}`}>
+                  下载 .vsix 归档 ↗
+                </a>
+              </div>
             </article>
           </div>
         </div>

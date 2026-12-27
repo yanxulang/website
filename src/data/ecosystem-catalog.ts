@@ -25,22 +25,22 @@ export const officialPackages: OfficialPackageCard[] = [
   {
     name: "yanxu-web",
     repo: "yanxu-web",
-    version: "1.1.0",
+    version: "1.2.0",
     category: "web",
     categoryLabel: "Web 框架",
-    description: "路由、言标模板、中间件与 CSRF 防护",
+    description: "路由、纤程并发、Keep-Alive、TLS 1.3 HTTPS 与 CSRF 防护",
     docsHref: "https://docs.yanxu.dev/ecosystem/web/framework/",
-    installCmd: 'yanbao add yanxu-web --official --version "^1.1"'
+    installCmd: 'yanbao add yanxu-web --official --version "^1.2"'
   },
   {
     name: "yanxu-http",
     repo: "yanxu-http",
-    version: "1.1.0",
+    version: "1.2.0",
     category: "web",
     categoryLabel: "HTTP/1.1",
-    description: "严格 HTTP/1.1 协议与持久连接",
+    description: "严格 HTTP/1.1 协议、持久连接与高吞吐解析",
     docsHref: "https://docs.yanxu.dev/ecosystem/web/http/",
-    installCmd: 'yanbao add yanxu-http --official --version "^1.1"'
+    installCmd: 'yanbao add yanxu-http --official --version "^1.2"'
   },
   {
     name: "言访",
@@ -55,7 +55,7 @@ export const officialPackages: OfficialPackageCard[] = [
   {
     name: "言章",
     repo: "yanxu-markdown",
-    version: "1.1.0",
+    version: "1.1.1",
     category: "web",
     categoryLabel: "Markdown",
     description: "安全 Markdown 渲染与目录提取",
