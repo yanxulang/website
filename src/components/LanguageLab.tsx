@@ -301,7 +301,7 @@ export function LanguageLab() {
                   ))}
                 </div>
                 <div className="lab-footnote">
-                  <span>1.5.0 LTS 纤程运行时在解释器与 VM 间保持一致调度顺序，无隐式竞态</span>
+                  <span>2.0.0 统一字节码 VM 与纤程运行时保持确定性调度顺序，无隐式竞态</span>
                   <span className="mono-dim">试 · 救 · 抛 · 并候</span>
                 </div>
               </div>

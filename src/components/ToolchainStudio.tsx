@@ -12,7 +12,7 @@ import {
 const tools = [
   {
     layer: "L0 · 核心",
-    name: `yanxu ${version} LTS`,
+    name: `yanxu ${version}`,
     line: "28 标准库 · 纤程异步 · TLS 1.3 · 流式 I/O · 独立运行体",
     href: toolingDocsUrl
   },
@@ -25,7 +25,7 @@ const tools = [
   {
     layer: "L1 · 编辑器",
     name: `VS Code ${vscodeVersion}`,
-    line: "TypeScript 重构 · yanxu LSP 单一事实源 · 1.5 LTS 与 2.0 语法全面支持",
+    line: "TypeScript 重构 · yanxu LSP 单一事实源 · 言序 2.0 语法与字节码调试全面支持",
     href: vscodeMarketplaceUrl
   }
 ];
