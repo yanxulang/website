@@ -142,7 +142,7 @@ export function Layout({ page, children }: { page: Page; children: ReactNode }) 
               <Brand />
               <p>现代中文编程语言。Rust 编写，MIT 开源。</p>
               <p className="footer-meta">
-                核心 {version} LTS · 言包 {yanbaoVersion} · 28 标准库 · 24 官方包
+                核心 {version} · 言包 {yanbaoVersion} · 28 标准库 · 24 官方包
               </p>
             </div>
             <FooterColumn

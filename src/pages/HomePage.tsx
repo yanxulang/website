@@ -20,8 +20,8 @@ import {
 
 const marqueeTokens = [
   "类 鹤 承 生灵",
-  `${version} LTS · 28 个标准库`,
-  "2.0 Beta · 枚 / 匹 / 泛型 / 只读列",
+  `${version} · 28 个标准库`,
+  "2.0 正式版 · 枚 / 匹 / 泛型 / 只读列",
   "3.63× 字节码 VM",
   "纤程并发 · TLS 1.3 HTTPS",
   "VS Code 2.0 · TypeScript + LSP",
@@ -113,7 +113,7 @@ export function HomePage() {
         <LivingGlyphCanvas />
         <div className="shell hero-shell">
           <aside className="hero-marginalia" aria-hidden="true">
-            <span>言序 · 壹点伍 LTS</span>
+            <span>言序 · 贰点零</span>
             <i />
             <span>二〇二六 · 开源</span>
           </aside>
@@ -121,7 +121,7 @@ export function HomePage() {
           <div className="hero-main">
             <div className="hero-copy">
               <p className="hero-kicker">
-                <span>YANXU {version} LTS</span>
+                <span>YANXU {version}</span>
                 <i>/</i>
                 <span>YANBAO {yanbaoVersion}</span>
               </p>
